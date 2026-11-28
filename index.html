@@ -10,7 +10,7 @@
 <meta name="robots" content="index, follow, noai, noimageai">
 <meta name="description" content="Denishen Perumal CA(SA): audit-trained chartered accountant specialising in asset management and banking, open to non-audit roles in financial services.">
 <meta property="og:title" content="Denishen Perumal CA(SA)">
-<meta property="og:description" content="Audit-trained chartered accountant specialising in asset management and banking. CV, career history and a journal on AI in finance.">
+<meta property="og:description" content="Audit-trained chartered accountant specialising in asset management and banking. Career history, skills and a journal on AI in finance.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://denishen.co.za/">
 <link rel="canonical" href="https://denishen.co.za/">
@@ -206,8 +206,7 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
         <p class="role"><strong>Audit-trained chartered accountant specialising in asset management and banking.</strong> Assistant Manager in Deloitte's Financial Institutions Services audit team, ready to take that experience into a non-audit role in financial services.</p>
         <p class="open"><span class="dot" aria-hidden="true"></span>Open to financial reporting, credit analysis, FP&amp;A and risk roles in financial services</p>
         <div class="cta">
-          <a class="btn solid" href="Denishen_Perumal_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn solid" href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
       </div>
@@ -397,13 +396,8 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
       <div class="main contact">
         <h2>Let's talk</h2>
         <div class="prose"><p>If you're hiring in asset management, banking or financial services, I'd be glad to talk. I'm also happy to hear from anyone working out what AI means for our profession.</p></div>
-        <div class="contact-row">
-          <span class="addr" id="email">denishenp@gmail.com</span>
-          <button class="btn ghost" id="copy-email" type="button">Copy email</button>
-          <span class="copied" id="copied" hidden>Copied</span>
-        </div>
         <div class="contact-row"><span class="label">LinkedIn</span><a class="addr" href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener">linkedin.com/in/denishenp</a></div>
-        <div class="cta"><a class="btn solid" href="Denishen_Perumal_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a class="btn ghost" href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+        <div class="cta"><a class="btn solid" href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
       </div>
     </div>
   </section>
@@ -513,13 +507,6 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 route();
-
-document.getElementById("copy-email").addEventListener("click", () => {
-  const text = document.getElementById("email").textContent.trim();
-  const done = () => { const c = document.getElementById("copied"); c.hidden = false; setTimeout(() => c.hidden = true, 2000); };
-  const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("email")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
-  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
-});
 </script>
 </body>
 </html>
