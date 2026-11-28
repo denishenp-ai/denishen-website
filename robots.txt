@@ -32,7 +32,6 @@ User-agent: AI2Bot
 User-agent: Ai2Bot-Dolma
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
-User-agent: PetalBot
 User-agent: Timpibot
 User-agent: Webzio-Extended
 User-agent: Kangaroo Bot
