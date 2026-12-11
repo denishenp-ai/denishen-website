@@ -1,0 +1,20 @@
+name: Check journal pages
+
+# Fails if posts.js was changed without running `node build.js`, so a post can't go live half-built.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.js --check
