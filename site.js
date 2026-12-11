@@ -40,55 +40,84 @@ const POSTS = [
   }
 ];
 
-const listEl = document.getElementById("post-list");
-const home = document.getElementById("home");
-const postView = document.getElementById("post-view");
+// ---- Page script (no need to edit below this line when adding posts) ----
+(function () {
+  "use strict";
 
-function esc(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+  const listEl = document.getElementById("post-list");
+  const home = document.getElementById("home");
+  const postView = document.getElementById("post-view");
+  const SITE_TITLE = document.title;
+  if (!listEl || !home || !postView) return;
 
-const visible = POSTS.filter(p => SHOW_DRAFTS || !p.draft);
-listEl.innerHTML = visible.length ? visible.map(p => `
-  <a class="postcard" href="#${p.id}">
-    <div class="meta">
-      <span class="mono">${esc(p.date)}</span>
-      ${p.draft ? '<span class="badge">Draft</span>' : ''}
-      <span class="mono" style="color:var(--muted)">${p.minutes} min read</span>
-    </div>
-    <div class="body">
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.summary)}</p>
-    </div>
-  </a>`).join("") : '<p class="empty">The first entry is on its way.</p>';
+  const year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
 
-function showPost(p) {
-  postView.innerHTML = `
-    <div class="wrap">
-      <a class="back" href="#journal">← Back to the journal</a>
-      <header>
-        <span class="label">Journal · Entry 01</span>
-        <h1>${esc(p.title)}</h1>
-        <div class="byline"><span>Denishen Perumal CA(SA)</span><span class="mono">${esc(p.date)}</span><span class="mono">${p.minutes} min read</span>${p.draft ? '<span class="badge">Draft</span>' : ''}</div>
-      </header>
-      ${p.draft ? '<p class="draftnote">This post is a draft for you to edit. Highlighted text marks places to add your own experience. Remove this note and set the post to published when it reads like you.</p>' : ''}
-      <div class="article-body">${p.body}</div>
-      <a class="back" href="#journal">← Back to the journal</a>
-    </div>`;
-  home.hidden = true;
-  postView.hidden = false;
-  window.scrollTo(0, 0);
-}
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
 
-function route() {
-  const id = decodeURIComponent(location.hash.slice(1));
-  const post = visible.find(p => p.id === id);
-  if (post) { showPost(post); return; }
-  const wasHidden = home.hidden;
-  postView.hidden = true;
-  home.hidden = false;
-  const target = id && document.getElementById(id);
-  if (target) {
-    if (wasHidden) requestAnimationFrame(() => target.scrollIntoView());
-  } else if (wasHidden) window.scrollTo(0, 0);
-}
-window.addEventListener("hashchange", route);
-route();
+  // Scroll without the page-wide smooth scrolling, so switching views feels instant.
+  function jumpTo(y) { window.scrollTo({ top: y, left: 0, behavior: "instant" }); }
+
+  const visible = POSTS.filter(p => SHOW_DRAFTS || !p.draft);
+
+  listEl.innerHTML = visible.length ? visible.map(p => `
+    <a class="postcard" href="#${esc(p.id)}">
+      <div class="meta">
+        <span class="mono">${esc(p.date)}</span>
+        ${p.draft ? '<span class="badge">Draft</span>' : ""}
+        <span class="mono">${Number(p.minutes)} min read</span>
+      </div>
+      <div class="body">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.summary)}</p>
+      </div>
+    </a>`).join("") : '<p class="empty">The first entry is on its way.</p>';
+
+  function showPost(p) {
+    postView.innerHTML = `
+      <div class="wrap">
+        <a class="back" href="#journal">← Back to the journal</a>
+        <header>
+          <h1 tabindex="-1">${esc(p.title)}</h1>
+          <div class="byline"><span>Denishen Perumal CA(SA)</span><span class="mono">${esc(p.date)}</span><span class="mono">${Number(p.minutes)} min read</span>${p.draft ? '<span class="badge">Draft</span>' : ""}</div>
+        </header>
+        ${p.draft ? '<p class="draftnote">This post is a draft for you to edit. Highlighted text marks places to add your own experience. Remove this note and set the post to published when it reads like you.</p>' : ""}
+        <div class="article-body">${p.body}</div>
+        <a class="back" href="#journal">← Back to the journal</a>
+      </div>`;
+    home.hidden = true;
+    postView.hidden = false;
+    document.title = `${p.title} · ${SITE_TITLE}`;
+    jumpTo(0);
+    // Move keyboard and screen-reader focus to the post, so it's announced.
+    postView.querySelector("h1").focus({ preventScroll: true });
+  }
+
+  function showHome(target) {
+    const wasHidden = home.hidden;
+    postView.hidden = true;
+    postView.innerHTML = "";
+    home.hidden = false;
+    document.title = SITE_TITLE;
+    if (target) {
+      if (wasHidden) requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant" }));
+    } else if (wasHidden) {
+      jumpTo(0);
+    }
+  }
+
+  function route() {
+    let id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* malformed hash: treat as home */ }
+    // The "Skip to content" link targets #main, which holds whichever view is showing.
+    if (id === "main") return;
+    const post = visible.find(p => p.id === id);
+    if (post) { showPost(post); return; }
+    showHome(id ? document.getElementById(id) : null);
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();

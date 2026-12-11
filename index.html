@@ -9,15 +9,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <title>Denishen Perumal CA(SA)</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="index, follow, noai, noimageai">
 <meta name="description" content="Denishen Perumal CA(SA): audit-trained chartered accountant specialising in asset management and FMCG, open to non-audit roles in financial services and FMCG.">
 <meta property="og:title" content="Denishen Perumal CA(SA)">
 <meta property="og:description" content="Audit-trained chartered accountant specialising in asset management and FMCG. Career history, skills and a journal on AI in finance.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://denishen.co.za/">
+<meta property="og:site_name" content="Denishen Perumal CA(SA)">
+<meta property="og:locale" content="en_ZA">
+<meta name="twitter:card" content="summary">
+<meta name="author" content="Denishen Perumal">
 <link rel="canonical" href="https://denishen.co.za/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 /* Layout: product-page minimalism. Centered hero, white and light-grey bands alternating full width, big tight headlines, rounded tiles, blue text links. */
@@ -31,18 +38,19 @@
   --link: #0066cc;
   --btn: #0071e3;
   --on-btn: #ffffff;
+  --ok: #1a7f45;
   --f-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
   --f-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
   --maxw: 61.25rem;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg:#000000; --band:#101012; --tile:#1c1c1e; --ink:#f5f5f7; --muted:#a1a1a6; --rule:#38383d; --link:#2997ff; --btn:#0071e3; --on-btn:#ffffff; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --bg:#000000; --band:#101012; --tile:#1c1c1e; --ink:#f5f5f7; --muted:#a1a1a6; --rule:#38383d; --link:#2997ff; --btn:#0071e3; --on-btn:#ffffff; --ok:#30d158; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --bg:#000000; --band:#101012; --tile:#1c1c1e; --ink:#f5f5f7; --muted:#a1a1a6; --rule:#38383d; --link:#2997ff; --btn:#0071e3; --on-btn:#ffffff; color-scheme: dark; }
+:root[data-theme="dark"] { --bg:#000000; --band:#101012; --tile:#1c1c1e; --ink:#f5f5f7; --muted:#a1a1a6; --rule:#38383d; --link:#2997ff; --btn:#0071e3; --on-btn:#ffffff; --ok:#30d158; color-scheme: dark; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--btn); outline-offset: 3px; border-radius: 4px; }
@@ -57,7 +65,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); }
 header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; flex-wrap: wrap; }
 .brand { color: var(--ink); font-weight: 600; font-size: 1rem; }
-.brand span { display: none; }
 .brand:hover { text-decoration: none; }
 nav.links { display: flex; gap: 1.6rem; flex-wrap: wrap; }
 nav.links a { color: var(--ink); opacity: .8; font-size: .8125rem; }
@@ -71,15 +78,14 @@ nav.links a:hover { opacity: 1; text-decoration: none; }
 .hero h1 .post { display: block; font-size: .38em; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-top: .5rem; }
 .hero .role { font-size: clamp(1.2rem, 2.4vw, 1.6rem); line-height: 1.3; color: var(--muted); font-weight: 500; }
 .hero .role strong { color: var(--ink); font-weight: 600; }
-.open { display: inline-flex; align-items: center; gap: .5rem; font-size: .9375rem; color: var(--muted); }
-.open .dot { width: .5rem; height: .5rem; border-radius: 50%; background: #30d158; flex: none; }
+.open { font-size: .9375rem; color: var(--muted); text-wrap: balance; }
+.open .dot { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: #30d158; margin-right: .5rem; vertical-align: .1em; }
 .cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; align-items: center; }
 .btn { display: inline-flex; align-items: center; font: 400 1.0625rem var(--f-body); border-radius: 980px; padding: .7rem 1.4rem; cursor: pointer; border: 1px solid transparent; }
 .btn.solid { background: var(--btn); color: var(--on-btn); }
 .btn.solid:hover { background: color-mix(in srgb, var(--btn) 88%, #000); text-decoration: none; }
 .btn.ghost { background: transparent; color: var(--link); border-color: var(--link); }
 .btn.ghost:hover { background: color-mix(in srgb, var(--link) 8%, transparent); text-decoration: none; }
-aside.index { display: none; }
 
 /* Figures as tiles */
 .figures { background: var(--band); }
@@ -92,7 +98,6 @@ aside.index { display: none; }
 section.block:nth-of-type(even) { background: var(--band); }
 section.block .wrap { padding-block: 5.5rem; }
 .side { display: block; text-align: center; margin-bottom: .6rem; }
-.side .ref { display: none; }
 .side .label { font-size: 1.0625rem; color: var(--btn); font-weight: 600; }
 .main { min-width: 0; display: grid; gap: 2rem; }
 .main > h2 { text-align: center; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.07; letter-spacing: -.02em; }
@@ -133,15 +138,16 @@ section.block:nth-of-type(odd) .value div, section.block:nth-of-type(odd) .seeki
 .cred { border-radius: 18px; padding: 1.5rem; display: grid; gap: .4rem; align-content: start; }
 .cred h3 { font-size: 1.05rem; font-family: var(--f-body); font-weight: 600; letter-spacing: -.01em; }
 .cred .mono { color: var(--muted); font-size: .875rem; }
-.pass { color: #1f9d55; font-size: .8125rem; font-weight: 600; }
+.pass { color: var(--ok); font-size: .8125rem; font-weight: 600; }
 
 .posts { display: grid; max-width: 48rem; margin: 0 auto; width: 100%; }
 .postcard { display: grid; grid-template-columns: 1fr; gap: .8rem; background: var(--tile); border-radius: 18px; padding: 2rem; color: var(--ink); }
 section.block:nth-of-type(odd) .postcard { background: var(--band); }
-.postcard:hover { text-decoration: none; transform: scale(1.01); transition: transform .25s ease; }
-@media (prefers-reduced-motion: reduce) { .postcard:hover { transform: none; } }
+.postcard { transition: transform .25s ease; }
+.postcard:hover { text-decoration: none; transform: scale(1.01); }
+@media (prefers-reduced-motion: reduce) { .postcard, .postcard:hover { transition: none; transform: none; } }
 .postcard .meta { display: flex; gap: .8rem; color: var(--muted); font-size: .875rem; flex-wrap: wrap; align-items: center; }
-.postcard .meta .mono { color: var(--muted) !important; font-size: .875rem; }
+.postcard .meta .mono { color: var(--muted); font-size: .875rem; }
 .postcard .body { display: grid; gap: .5rem; }
 .postcard h3 { font-size: 1.75rem; line-height: 1.15; }
 .postcard p { color: var(--muted); }
@@ -151,8 +157,7 @@ section.block:nth-of-type(odd) .postcard { background: var(--band); }
 
 .contact { justify-items: center; text-align: center; }
 .contact-row { display: flex; gap: .8rem; align-items: center; justify-content: center; flex-wrap: wrap; }
-.contact-row .addr { font-size: 1.1rem; user-select: all; overflow-wrap: anywhere; }
-.copied { color: #1f9d55; font-size: .875rem; }
+.contact-row .addr { font-size: 1.1rem; overflow-wrap: anywhere; }
 footer.site { background: var(--band); }
 footer.site .wrap { padding-block: 1.2rem 2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); font-size: .75rem; border-top: 1px solid var(--rule); }
 footer.site .mono { font-size: .75rem; }
@@ -161,14 +166,17 @@ footer.site .mono { font-size: .75rem; }
 article.post .wrap { max-width: 42rem; padding-block: 4rem 5rem; display: grid; gap: 1.6rem; }
 article.post .back { font-size: .9375rem; }
 article.post header { display: grid; gap: 1rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--rule); text-align: center; justify-items: center; }
-article.post header .label { display: none; }
 article.post h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.07; letter-spacing: -.025em; }
 article.post .byline { display: flex; gap: .9rem; flex-wrap: wrap; justify-content: center; color: var(--muted); font-size: .9375rem; }
+article.post h1:focus { outline: none; }
 .draftnote { background: var(--band); padding: 1rem 1.2rem; border-radius: 14px; color: var(--muted); }
 .article-body { display: grid; gap: 1.2rem; font-size: 1.1875rem; line-height: 1.6; }
 .article-body h2 { font-size: 1.75rem; margin-top: .8rem; }
 .article-body blockquote { margin: .5rem 0; padding: 0; font-family: var(--f-display); font-size: 1.6rem; line-height: 1.3; font-weight: 600; text-align: center; color: var(--ink); }
 .article-body ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; background: var(--btn); color: var(--on-btn); padding: .6rem 1rem; border-radius: 980px; font-size: .9375rem; }
+.skip:focus { top: calc(env(safe-area-inset-top, 0px) + .6rem); text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius: 3px; }
 
 @media (max-width: 860px) {
@@ -178,6 +186,7 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
   .hero .wrap { padding-block: 4rem 3rem; }
 }
 @media (max-width: 600px) {
+  html { scroll-padding-top: 6.5rem; }
   nav.links { gap: 1rem; }
   .skills { grid-template-columns: 1fr; }
   .job { grid-template-columns: 1fr; gap: .4rem; }
@@ -185,12 +194,39 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
   .fig { padding: 1.2rem 1rem; }
   .fig b { font-size: 2rem; }
 }
+
+@media print {
+  header.top, .skip, .cta, .avatar, #journal, #contact, article.post .back { display: none !important; }
+  body { font-size: 11pt; background: #fff; color: #000; }
+  .figures, section.block:nth-of-type(even), footer.site { background: none !important; }
+  .fig, .value div, .seeking, .skillgroup, .cred, .postcard { background: none !important; border: 1px solid #ccc; break-inside: avoid; }
+  section.block .wrap, .hero .wrap { padding-block: 1.5rem; }
+  .job { break-inside: avoid; }
+  a { color: inherit; }
+}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Denishen Perumal",
+  "honorificSuffix": "CA(SA)",
+  "url": "https://denishen.co.za/",
+  "jobTitle": "Assistant Manager, Audit & Assurance",
+  "description": "Audit-trained chartered accountant specialising in asset management and FMCG.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Johannesburg", "addressCountry": "ZA" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Johannesburg" },
+  "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "Chartered Accountant (South Africa)", "credentialCategory": "Professional designation", "recognizedBy": { "@type": "Organization", "name": "South African Institute of Chartered Accountants" } },
+  "knowsAbout": ["IFRS", "IFRS 9", "Fair value measurement", "Fund reporting", "Audit", "Asset management", "FMCG"],
+  "sameAs": ["https://www.linkedin.com/in/denishenp"]
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#about">Denishen Perumal<span>.</span></a>
+    <a class="brand" href="#about">Denishen Perumal</a>
     <nav class="links" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
@@ -201,7 +237,8 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
   </div>
 </header>
 
-<main id="home">
+<main id="main" tabindex="-1">
+<div id="home">
   <div class="hero">
     <div class="wrap">
       <div class="intro">
@@ -210,22 +247,11 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
         <p class="role"><strong>Audit-trained chartered accountant specialising in asset management and FMCG.</strong> Assistant Manager in Deloitte's Financial Institutions Services audit team, ready to take that experience into a non-audit role in financial services or FMCG.</p>
         <p class="open"><span class="dot" aria-hidden="true"></span>Open to financial reporting, credit analysis, FP&amp;A and risk roles in financial services and FMCG</p>
         <div class="cta">
-          <a class="btn solid" href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn solid" href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
           <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
       </div>
 
-      <aside class="index" aria-label="Site index">
-        <div class="head"><span class="label">File index</span><span class="mono">DP / 2026</span></div>
-        <ol>
-          <li><a href="#about"><span class="ref">A</span><span class="t">About</span><span class="d">what I offer</span></a></li>
-          <li><a href="#skills"><span class="ref">B</span><span class="t">Skills</span><span class="d">4 areas</span></a></li>
-          <li><a href="#career"><span class="ref">C</span><span class="t">Career history</span><span class="d">2015–now</span></a></li>
-          <li><a href="#education"><span class="ref">D</span><span class="t">Qualifications</span><span class="d">SAICA · UJ</span></a></li>
-          <li><a href="#journal"><span class="ref">E</span><span class="t">Journal</span><span class="d">CA(SA) × AI</span></a></li>
-        </ol>
-        <div class="foot"><span class="mono">Prepared by: DP</span><span class="mono signed">✓ ITC · ✓ APC, first attempt</span></div>
-      </aside>
     </div>
   </div>
 
@@ -240,7 +266,7 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
 
   <section class="block" id="about">
     <div class="wrap">
-      <div class="side"><span class="ref">A</span><span class="label">About</span></div>
+      <div class="side"><span class="label">About</span></div>
       <div class="main">
         <h2>From auditing financial institutions to working inside one</h2>
         <div class="prose">
@@ -270,7 +296,7 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
 
   <section class="block" id="skills">
     <div class="wrap">
-      <div class="side"><span class="ref">B</span><span class="label">Skills</span></div>
+      <div class="side"><span class="label">Skills</span></div>
       <div class="main">
         <h2>What I bring to a team</h2>
         <div class="skills">
@@ -311,7 +337,7 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
 
   <section class="block" id="career">
     <div class="wrap">
-      <div class="side"><span class="ref">C</span><span class="label">Career</span></div>
+      <div class="side"><span class="label">Career</span></div>
       <div class="main">
         <h2>Career history</h2>
         <div class="timeline">
@@ -368,7 +394,7 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
 
   <section class="block" id="education">
     <div class="wrap">
-      <div class="side"><span class="ref">D</span><span class="label">Qualifications</span></div>
+      <div class="side"><span class="label">Qualifications</span></div>
       <div class="main">
         <h2>Qualifications</h2>
         <div class="edu">
@@ -385,7 +411,7 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
 
   <section class="block" id="journal">
     <div class="wrap">
-      <div class="side"><span class="ref">E</span><span class="label">Journal</span></div>
+      <div class="side"><span class="label">Journal</span></div>
       <div class="main">
         <h2>Newly qualified, in the age of AI</h2>
         <div class="prose"><p>Notes from a CA(SA) at the start of a career that AI is reshaping. What I try, what works, what I get wrong, and what I think it means for accountants coming up behind me.</p></div>
@@ -396,26 +422,27 @@ mark.edit { background: #fff3c4; color: #5a4500; padding: 0 .2em; border-radius:
 
   <section class="block" id="contact">
     <div class="wrap">
-      <div class="side"><span class="ref">✓</span><span class="label">Contact</span></div>
+      <div class="side"><span class="label">Contact</span></div>
       <div class="main contact">
         <h2>Let's talk</h2>
         <div class="prose"><p>If you're hiring in asset management, FMCG or financial services, I'd be glad to talk. I'm also happy to hear from anyone working out what AI means for our profession.</p></div>
-        <div class="contact-row"><span class="label">LinkedIn</span><a class="addr" href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener noreferrer">linkedin.com/in/denishenp</a></div>
-        <div class="cta"><a class="btn solid" href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div>
+        <div class="contact-row"><span class="label">LinkedIn</span><a class="addr" href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener noreferrer">linkedin.com/in/denishenp<span class="sr-only"> (opens in a new tab)</span></a></div>
+        <div class="cta"><a class="btn solid" href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></div>
       </div>
     </div>
   </section>
-</main>
+</div>
 
 <article class="post" id="post-view" hidden></article>
+</main>
 
 <footer class="site">
   <div class="wrap">
-    <span>© 2026 Denishen Perumal CA(SA)</span>
-    <span class="mono"><a href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Johannesburg, South Africa</span>
+    <span>© <span id="year">2026</span> Denishen Perumal CA(SA)</span>
+    <span class="mono"><a href="https://www.linkedin.com/in/denishenp" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a> · Johannesburg, South Africa</span>
   </div>
 </footer>
 
-<script src="/site.js"></script>
+<script src="/site.js" defer></script>
 </body>
 </html>
