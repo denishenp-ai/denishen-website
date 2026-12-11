@@ -43,3 +43,5 @@ Disallow: /
 # Everyone else, including Googlebot and Bingbot: allowed
 User-agent: *
 Allow: /
+
+Sitemap: https://denishen.co.za/sitemap.xml
